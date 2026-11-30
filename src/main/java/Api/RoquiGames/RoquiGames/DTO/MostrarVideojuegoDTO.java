@@ -24,4 +24,6 @@ public class MostrarVideojuegoDTO {
     private Boolean disponible_compra;
     private Boolean disponible_alquiler;
     private List<String> generos;
+    private String imagen;
+
 }

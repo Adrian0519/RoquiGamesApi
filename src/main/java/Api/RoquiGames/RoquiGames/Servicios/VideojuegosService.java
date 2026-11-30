@@ -49,6 +49,7 @@ public class VideojuegosService {
                 .generos(videojuegos.getVideojuegos_generos().stream()
                         .map(vg -> vg.getGeneros().getNombre())
                         .toList())
+                .imagen(videojuegos.getImagen())
                 .build();
 
     }
