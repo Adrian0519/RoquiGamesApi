@@ -14,4 +14,6 @@ public interface EjemplaresRepository extends JpaRepository<Ejemplares, Integer>
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<Ejemplares> findFirstByVideojuegosAndEstado(Videojuegos videojuegos, EstadoEjemplar estado);
 
+    long countByVideojuegosAndEstado(Videojuegos videojuegos, EstadoEjemplar estado);
+
 }

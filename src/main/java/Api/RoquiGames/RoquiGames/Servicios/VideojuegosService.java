@@ -3,14 +3,12 @@ package Api.RoquiGames.RoquiGames.Servicios;
 import Api.RoquiGames.RoquiGames.DTO.CrearVideojuegoDTO;
 import Api.RoquiGames.RoquiGames.DTO.MostrarVideojuegoDTO;
 import Api.RoquiGames.RoquiGames.Entidades.*;
+import Api.RoquiGames.RoquiGames.Entidades.Numerados.EstadoEjemplar;
 import Api.RoquiGames.RoquiGames.Especificaciones.VideojuegosSpecifications;
 import Api.RoquiGames.RoquiGames.Excepciones.PeticionInvalidaException;
 import Api.RoquiGames.RoquiGames.Excepciones.RecursoDuplicadoException;
 import Api.RoquiGames.RoquiGames.Excepciones.RecursoNoEncontradoException;
-import Api.RoquiGames.RoquiGames.Repositorios.GenerosRepository;
-import Api.RoquiGames.RoquiGames.Repositorios.PlataformasRepository;
-import Api.RoquiGames.RoquiGames.Repositorios.VideojuegosGenerosRepository;
-import Api.RoquiGames.RoquiGames.Repositorios.VideojuegosRepository;
+import Api.RoquiGames.RoquiGames.Repositorios.*;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,12 +24,14 @@ public class VideojuegosService {
     private PlataformasRepository plataformasRepository;
     private GenerosRepository generosRepository;
     private VideojuegosGenerosRepository videojuegosGenerosRepository;
+    private EjemplaresRepository ejemplaresRepository;
 
-    public VideojuegosService(VideojuegosRepository videojuegosRepository, PlataformasRepository plataformasRepository, GenerosRepository generosRepository, VideojuegosGenerosRepository videojuegosGenerosRepository) {
+    public VideojuegosService(VideojuegosRepository videojuegosRepository, PlataformasRepository plataformasRepository, GenerosRepository generosRepository, VideojuegosGenerosRepository videojuegosGenerosRepository, EjemplaresRepository ejemplaresRepository) {
         this.videojuegosRepository = videojuegosRepository;
         this.plataformasRepository = plataformasRepository;
         this.generosRepository = generosRepository;
         this.videojuegosGenerosRepository = videojuegosGenerosRepository;
+        this.ejemplaresRepository = ejemplaresRepository;
     }
 
     private MostrarVideojuegoDTO convertirADTO(Videojuegos videojuegos) {
@@ -50,6 +50,7 @@ public class VideojuegosService {
                         .map(vg -> vg.getGeneros().getNombre())
                         .toList())
                 .imagen(videojuegos.getImagen())
+                .existencias((int) ejemplaresRepository.countByVideojuegosAndEstado(videojuegos, EstadoEjemplar.DISPONIBLE))
                 .build();
 
     }
