@@ -9,11 +9,19 @@ import Api.RoquiGames.RoquiGames.Excepciones.PeticionInvalidaException;
 import Api.RoquiGames.RoquiGames.Excepciones.RecursoDuplicadoException;
 import Api.RoquiGames.RoquiGames.Excepciones.RecursoNoEncontradoException;
 import Api.RoquiGames.RoquiGames.Repositorios.*;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import javax.imageio.ImageIO;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,6 +33,10 @@ public class VideojuegosService {
     private GenerosRepository generosRepository;
     private VideojuegosGenerosRepository videojuegosGenerosRepository;
     private EjemplaresRepository ejemplaresRepository;
+    @Value("${roqui.imagenes.ruta}")
+    private String carpetaImagenes;
+    private static final List<String> TIPOS = List.of("image/jpeg", "image/png");
+    private static final long TAMANIO_MAXIMO = 2 * 1024 * 1024;
 
     public VideojuegosService(VideojuegosRepository videojuegosRepository, PlataformasRepository plataformasRepository, GenerosRepository generosRepository, VideojuegosGenerosRepository videojuegosGenerosRepository, EjemplaresRepository ejemplaresRepository) {
         this.videojuegosRepository = videojuegosRepository;
@@ -220,5 +232,41 @@ public class VideojuegosService {
                 .map(Generos::getNombre)
                 .sorted()
                 .toList();
+    }
+    @Transactional
+    public void subirImagen(Integer idVideojuego, MultipartFile archivo) {
+        Videojuegos videojuego = videojuegosRepository.findById(idVideojuego)
+                .orElseThrow(() -> new RecursoNoEncontradoException("El videojuego no existe"));
+
+        if (archivo == null || archivo.isEmpty()) {
+            throw new PeticionInvalidaException("No se ha enviado ninguna imagen");
+        }
+        if (!TIPOS.contains(archivo.getContentType())) {
+            throw new PeticionInvalidaException("La imagen debe ser JPG o PNG");
+        }
+        if (archivo.getSize() > TAMANIO_MAXIMO) {
+            throw new PeticionInvalidaException("La imagen no puede superar los 2 MB");
+        }
+
+        try {
+            byte[] bytes = archivo.getBytes();
+            if (ImageIO.read(new ByteArrayInputStream(bytes)) == null) {
+                throw new PeticionInvalidaException("El archivo no es una imagen valida");
+            }
+
+            Path carpeta = Paths.get(carpetaImagenes);
+            String extension = archivo.getContentType().equals("image/png") ? ".png" : ".jpg";
+            String nombre = videojuego.getCodigoProducto() + extension;
+
+            if (videojuego.getImagen() != null) {
+                Files.deleteIfExists(carpeta.resolve(videojuego.getImagen()));
+            }
+            Files.write(carpeta.resolve(nombre), bytes);
+
+            videojuego.setImagen(nombre);
+            videojuegosRepository.save(videojuego);
+        } catch (IOException e) {
+            throw new RuntimeException("No se pudo guardar la imagen");
+        }
     }
 }
