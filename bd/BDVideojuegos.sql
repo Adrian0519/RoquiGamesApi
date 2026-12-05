@@ -18,7 +18,7 @@ CREATE TABLE usuarios (
                           email VARCHAR(512) NOT NULL,
                           email_hash CHAR(64) NOT NULL UNIQUE,
                           password VARCHAR(255) NOT NULL,
-                          rol ENUM('CLIENTE', 'TENDERO', 'ADMIN') NOT NULL DEFAULT 'CLIENTE',
+                          rol ENUM('CLIENTE', 'EMPLEADO', 'ADMIN') NOT NULL DEFAULT 'CLIENTE',
                           fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                           activo BOOLEAN NOT NULL DEFAULT TRUE
 );
@@ -265,7 +265,7 @@ VALUES
         'ycZNkZF6jiXm+TqgIrIvgymUJVOxrivynTD9HEufR1Nknq3bahMu7xtnhFox2g==',
         '90600c68e07a635589f3f492e594311e90dc328b16d6fd2cf45bab479150607f',
         '$2y$10$MS9Q2BpSPI8khOdHobTt8.iMIBmIX9IqTHJ9tkMxkDQ87NH4TK.uC',
-        'TENDERO'
+        'EMPLEADO'
     ),
     (
         'rj7A1xb/RV3l5TZH3aZAImc6fKydjeOwklkl8tMU3GQ3Bbmm+5awKt0=',
@@ -284,44 +284,141 @@ VALUES
 INSERT INTO videojuegos
 (codigo_producto, titulo, descripcion, anio_lanzamiento,
  id_plataforma, precio_compra, precio_alquiler,
- disponible_compra, disponible_alquiler)
+ disponible_compra, disponible_alquiler, imagen)
 VALUES
     (
         'NES-MARIO-001',
         'Super Mario Bros.',
         'Acompaña a Mario en una aventura clásica a través del Reino Champiñón para rescatar a la princesa Peach de las garras de Bowser. Recorre niveles llenos de plataformas, enemigos, tuberías secretas y bloques sorpresa mientras buscas monedas y potenciadores. Un título fundamental de la historia de los videojuegos que destaca por su diseño de niveles preciso, sus controles sencillos y una dificultad que recompensa la habilidad.',
-        1985, 9, 25.00, 5.00, TRUE, TRUE
+        1985, 9, 25.00, 5.00, TRUE, TRUE, 'mario.jpg'
     ),
     (
         'SNES-ZELDA-001',
         'The Legend of Zelda: A Link to the Past',
         'Explora el reino de Hyrule en una aventura que combina exploración, combates, resolución de puzles y mazmorras repletas de secretos. Link deberá reunir objetos legendarios, enfrentarse a peligrosos enemigos y descubrir la conexión entre el Mundo de la Luz y el Mundo Oscuro para detener una amenaza que pone en peligro el reino. Su mundo interconectado, sus mazmorras ingeniosas y su variedad de herramientas lo convierten en una de las grandes aventuras de la era de los 16 bits.',
-        1991, 10, 35.00, 7.00, TRUE, TRUE
+        1991, 10, 35.00, 7.00, TRUE, TRUE, 'zelda.jpg'
     ),
     (
         'PS2-GTA-001',
         'Grand Theft Auto: San Andreas',
         'Ponte en la piel de Carl Johnson, conocido como CJ, que regresa a Los Santos tras conocer la muerte de su madre y descubre que su barrio y su familia atraviesan una situación complicada. Recorre un enorme mundo abierto inspirado en California y Nevada, participa en misiones de la historia, conduce una gran variedad de vehículos y explora ciudades, pueblos y zonas rurales. Su libertad de acción, la personalización del personaje y la amplitud de sus actividades lo convirtieron en uno de los títulos más emblemáticos de PlayStation 2.',
-        2004, 3, 20.00, 4.00, TRUE, TRUE
+        2004, 3, 20.00, 4.00, TRUE, TRUE, 'gta.jpg'
     ),
     (
         'MD-SONIC-001',
         'Sonic the Hedgehog',
         'Controla a Sonic, el veloz erizo azul, mientras atraviesas escenarios coloridos a toda velocidad para frustrar los planes del malvado Dr. Robotnik. Corre por colinas, bucles y plataformas, recoge anillos para protegerte de los golpes y descubre rutas alternativas escondidas en cada zona. Su combinación de velocidad, reflejos y exploración, junto con su música y su estilo visual, ayudó a convertirlo en uno de los grandes iconos de Sega y de los juegos de plataformas.',
-        1991, 16, 18.00, 3.00, TRUE, TRUE
+        1991, 16, 18.00, 3.00, TRUE, TRUE, 'sonic.jpg'
     ),
     (
         'PC-DOOM-001',
         'DOOM',
         'Adéntrate en una instalación marciana invadida por criaturas demoníacas tras un experimento que ha abierto una puerta al infierno. Armado con un arsenal de armas, tendrás que recorrer complejos laberínticos, encontrar llaves, descubrir zonas secretas y sobrevivir a oleadas de enemigos cada vez más peligrosos. Su ritmo frenético, sus enfrentamientos directos y su diseño de niveles contribuyeron a definir el género de los disparos en primera persona.',
-        1993, 1, 15.00, NULL, TRUE, FALSE
+        1993, 1, 15.00, NULL, TRUE, FALSE, 'doom.jpg'
     ),
     (
         'GBA-POKEMON-001',
         'Pokémon Esmeralda',
         'Viaja por la región de Hoenn como entrenador Pokémon y emprende una aventura en la que tendrás que capturar criaturas, entrenarlas y formar un equipo capaz de superar los desafíos de los gimnasios. Durante el recorrido te enfrentarás al Equipo Aqua y al Equipo Magma, cuyos planes amenazan el equilibrio de la región, mientras descubres el papel de Pokémon legendarios como Groudon, Kyogre y Rayquaza. La aventura combina exploración, estrategia por turnos, intercambios y combates que premian la preparación del equipo.',
-        2004, 13, 45.00, 8.00, TRUE, TRUE
-    );
+        2004, 13, 45.00, 8.00, TRUE, TRUE, 'pokemon.jpg'
+    ),
+    (
+        'N64-MARIO-001',
+        'Super Mario 64',
+        'Mario da el salto a las tres dimensiones en una aventura por el castillo de la princesa Peach, cuyos cuadros esconden mundos llenos de estrellas por conseguir. Cada nivel plantea varios objetivos distintos y anima a explorar con libertad gracias a un control muy preciso de la cámara y los movimientos.',
+        1996, 11, 40.00, 7.00, TRUE, TRUE, 'mario64.jpg'
+    ),
+    (
+        'N64-ZELDA-001',
+        'The Legend of Zelda: Ocarina of Time',
+        'Link viaja entre dos épocas de Hyrule para impedir que Ganondorf se haga con la Trifuerza. Combina exploración, mazmorras con puzles y combates con fijación de objetivo, y usa la ocarina para cambiar el tiempo, abrir caminos y resolver acertijos.',
+        1998, 11, 45.00, 8.00, TRUE, TRUE, 'ocarina.jpg'
+    ),
+    (
+        'GB-TETRIS-001',
+        'Tetris',
+        'Encaja las piezas que caen para completar líneas antes de que la pila llegue arriba. Sencillo de aprender y difícil de dominar, fue el compañero inseparable de la Game Boy y sigue siendo uno de los puzles más jugados de la historia.',
+        1989, 12, 15.00, 3.00, TRUE, TRUE, 'tetris.jpg'
+    ),
+    (
+        'GB-POKEMON-001',
+        'Pokémon Rojo',
+        'Comienza tu viaje en Pueblo Paleta con tu primer Pokémon y recorre la región de Kanto para capturar criaturas, vencer a los líderes de gimnasio y frenar al Team Rocket. El inicio de la saga que convirtió el coleccionismo y el intercambio en un fenómeno.',
+        1996, 12, 35.00, 6.00, TRUE, TRUE, 'pokemonrojo.jpg'
+    ),
+    (
+        'PS1-FF7-001',
+        'Final Fantasy VII',
+        'Cloud se une a un grupo rebelde que lucha contra la todopoderosa corporación Shinra y acaba persiguiendo a Sefirot por todo el planeta. Un juego de rol por turnos con un sistema de materias muy flexible, una historia larga y escenarios prerenderizados que marcaron una época.',
+        1997, 2, 30.00, 6.00, TRUE, TRUE, 'ff7.jpg'
+    ),
+    (
+        'PS1-MGS-001',
+        'Metal Gear Solid',
+        'Solid Snake se infiltra en una base de Alaska tomada por un grupo terrorista que amenaza con lanzar un ataque nuclear. El sigilo es la clave: esconderse, distraer a los guardias y aprovechar el entorno, con una narrativa cinematográfica muy avanzada para su tiempo.',
+        1998, 2, 28.00, 5.00, TRUE, TRUE, 'mgs.jpg'
+    ),
+    (
+        'PS1-RE-001',
+        'Resident Evil',
+        'Un equipo de operaciones especiales queda atrapado en una mansión aislada llena de criaturas y secretos. Hay que administrar con cuidado la munición y los objetos, resolver puzles y abrir caminos poco a poco en uno de los títulos que definieron el survival horror.',
+        1996, 2, 25.00, 5.00, TRUE, TRUE, 'residentevil.jpg'
+    ),
+    (
+        'PS1-CRASH-001',
+        'Crash Bandicoot',
+        'Crash recorre islas tropicales, ruinas y fábricas para rescatar a su novia y detener al Doctor Neo Cortex. Plataformas en tres dimensiones con niveles lineales, cajas por romper y un ritmo rápido que exige buenos reflejos.',
+        1996, 2, 20.00, 4.00, TRUE, TRUE, 'crash.jpg'
+    ),
+    (
+        'SNES-SF2-001',
+        'Street Fighter II',
+        'Elige a uno de los luchadores del torneo mundial y enfréntate a rivales de todo el planeta con combos, golpes especiales y combates uno contra uno. La versión doméstica del arcade que llenó los salones recreativos de los noventa.',
+        1992, 10, 22.00, 4.00, TRUE, TRUE, 'streetfighter2.jpg'
+    ),
+    (
+        'SNES-METROID-001',
+        'Super Metroid',
+        'Samus Aran vuelve al planeta Zebes para recuperar una cría de Metroid robada por los piratas espaciales. Un mapa enorme e interconectado en el que cada mejora abre zonas antes inaccesibles, en una aventura de exploración que dio nombre a todo un género.',
+        1994, 10, 40.00, 7.00, TRUE, TRUE, 'supermetroid.jpg'
+    ),
+    (
+        'N64-MK64-001',
+        'Mario Kart 64',
+        'Carreras de karts con los personajes de Nintendo en circuitos llenos de curvas, atajos y objetos para fastidiar a los rivales. Sus partidas a pantalla partida para cuatro jugadores lo convirtieron en un clásico de las reuniones con amigos.',
+        1996, 11, 35.00, 6.00, TRUE, TRUE, 'mariokart64.jpg'
+    ),
+    (
+        'XBOX-HALO-001',
+        'Halo: Combat Evolved',
+        'El Jefe Maestro combate al Covenant en un misterioso mundo anillo en una campaña de disparos en primera persona con vehículos, escenarios abiertos y enemigos que reaccionan con inteligencia. El juego que dio a la primera Xbox su gran éxito.',
+        2001, 7, 15.00, 3.00, TRUE, TRUE, 'halo.jpg'
+    ),
+    (
+        'PS2-GT3-001',
+        'Gran Turismo 3: A-Spec',
+        'Un simulador de conducción con cientos de coches reales, carnés de conducir y campeonatos en los que ir mejorando el garaje. Su manejo realista y su apartado técnico lo convirtieron en una referencia de las carreras en PlayStation 2.',
+        2001, 3, 12.00, 3.00, TRUE, TRUE, 'granturismo3.jpg'
+    ),
+    (
+        'PS1-SOTN-001',
+        'Castlevania: Symphony of the Night',
+        'Alucard explora el castillo de Drácula en una aventura que mezcla acción, exploración y progresión de personaje con equipo y niveles. Un mapa lleno de secretos que se recorre de nuevo con cada habilidad conseguida.',
+        1997, 2, 50.00, NULL, TRUE, FALSE, 'castlevania.jpg'
+    ),
+    (
+        'PC-AOE2-001',
+        'Age of Empires II: The Age of Kings',
+        'Dirige una civilización desde la Edad Oscura hasta la Edad Imperial recogiendo recursos, levantando ciudades y formando ejércitos. Estrategia en tiempo real con campañas históricas y partidas contra la máquina o contra otros jugadores.',
+        1999, 1, 20.00, NULL, TRUE, FALSE, 'aoe2.jpg'
+    ),
+    (
+        'DS-NSMB-001',
+        'New Super Mario Bros.',
+        'Mario vuelve a las plataformas en dos dimensiones con nuevos objetos, como el champiñón gigante y el mini champiñón, que abren caminos secretos. Niveles clásicos con un estilo renovado, pensados para jugar en cualquier parte.',
+        2006, 14, 20.00, 4.00, TRUE, TRUE, 'nsmb.jpg'
+    )
+;
 
 -- ============================================================
 -- RELACION VIDEOJUEGOS - GENEROS
@@ -329,28 +426,116 @@ VALUES
 
 INSERT INTO videojuegos_generos (id_videojuego, id_genero) VALUES
                                                                (1, 3),
+                                                               (1, 2),
                                                                (2, 2),
                                                                (2, 4),
+                                                               (2, 13),
                                                                (3, 1),
                                                                (3, 2),
+                                                               (3, 8),
                                                                (4, 3),
+                                                               (4, 1),
                                                                (5, 10),
+                                                               (5, 1),
                                                                (6, 4),
-                                                               (6, 2);
+                                                               (6, 2),
+                                                               (6, 6),
+                                                               (7, 3),
+                                                               (7, 2),
+                                                               (8, 2),
+                                                               (8, 5),
+                                                               (8, 13),
+                                                               (9, 13),
+                                                               (10, 4),
+                                                               (10, 2),
+                                                               (11, 4),
+                                                               (11, 2),
+                                                               (12, 1),
+                                                               (12, 2),
+                                                               (13, 11),
+                                                               (13, 12),
+                                                               (13, 13),
+                                                               (14, 3),
+                                                               (14, 2),
+                                                               (15, 9),
+                                                               (16, 15),
+                                                               (16, 1),
+                                                               (16, 2),
+                                                               (17, 8),
+                                                               (18, 10),
+                                                               (18, 1),
+                                                               (19, 8),
+                                                               (19, 14),
+                                                               (20, 15),
+                                                               (20, 5),
+                                                               (21, 6),
+                                                               (22, 3),
+                                                               (22, 2);
 
 -- ============================================================
 -- EJEMPLARES
 -- ============================================================
 
 INSERT INTO ejemplares (id_videojuego, codigo_ejemplar, estado) VALUES
-                                                                    (1, 'EJ-MARIO-001', 'DISPONIBLE'),
+                                                                    (1, 'EJ-MARIO-001', 'VENDIDO'),
                                                                     (1, 'EJ-MARIO-002', 'DISPONIBLE'),
                                                                     (2, 'EJ-ZELDA-001', 'DISPONIBLE'),
-                                                                    (3, 'EJ-GTA-001', 'DISPONIBLE'),
+                                                                    (3, 'EJ-GTA-001', 'ALQUILADO'),
                                                                     (3, 'EJ-GTA-002', 'DISPONIBLE'),
-                                                                    (4, 'EJ-SONIC-001', 'DISPONIBLE'),
+                                                                    (4, 'EJ-SONIC-001', 'VENDIDO'),
                                                                     (5, 'EJ-DOOM-001', 'DISPONIBLE'),
-                                                                    (6, 'EJ-POKEMON-001', 'DISPONIBLE');
+                                                                    (6, 'EJ-POKEMON-001', 'DISPONIBLE'),
+                                                                    (1, 'EJ-MARIO-003', 'DISPONIBLE'),
+                                                                    (1, 'EJ-MARIO-004', 'DISPONIBLE'),
+                                                                    (2, 'EJ-ZELDA-002', 'DISPONIBLE'),
+                                                                    (2, 'EJ-ZELDA-003', 'DISPONIBLE'),
+                                                                    (3, 'EJ-GTA-003', 'DISPONIBLE'),
+                                                                    (4, 'EJ-SONIC-002', 'DISPONIBLE'),
+                                                                    (4, 'EJ-SONIC-003', 'DISPONIBLE'),
+                                                                    (5, 'EJ-DOOM-002', 'DISPONIBLE'),
+                                                                    (6, 'EJ-POKEMON-002', 'DISPONIBLE'),
+                                                                    (6, 'EJ-POKEMON-003', 'DISPONIBLE'),
+                                                                    (7, 'EJ-MARIO64-001', 'DISPONIBLE'),
+                                                                    (7, 'EJ-MARIO64-002', 'DISPONIBLE'),
+                                                                    (7, 'EJ-MARIO64-003', 'DISPONIBLE'),
+                                                                    (8, 'EJ-OCARINA-001', 'DISPONIBLE'),
+                                                                    (8, 'EJ-OCARINA-002', 'DISPONIBLE'),
+                                                                    (9, 'EJ-TETRIS-001', 'DISPONIBLE'),
+                                                                    (9, 'EJ-TETRIS-002', 'DISPONIBLE'),
+                                                                    (9, 'EJ-TETRIS-003', 'DISPONIBLE'),
+                                                                    (9, 'EJ-TETRIS-004', 'DISPONIBLE'),
+                                                                    (10, 'EJ-POKEROJO-001', 'DISPONIBLE'),
+                                                                    (10, 'EJ-POKEROJO-002', 'DISPONIBLE'),
+                                                                    (10, 'EJ-POKEROJO-003', 'DISPONIBLE'),
+                                                                    (11, 'EJ-FF7-001', 'DISPONIBLE'),
+                                                                    (11, 'EJ-FF7-002', 'DISPONIBLE'),
+                                                                    (12, 'EJ-MGS-001', 'DISPONIBLE'),
+                                                                    (12, 'EJ-MGS-002', 'DISPONIBLE'),
+                                                                    (13, 'EJ-RE-001', 'DISPONIBLE'),
+                                                                    (13, 'EJ-RE-002', 'DISPONIBLE'),
+                                                                    (14, 'EJ-CRASH-001', 'DISPONIBLE'),
+                                                                    (14, 'EJ-CRASH-002', 'DISPONIBLE'),
+                                                                    (14, 'EJ-CRASH-003', 'DISPONIBLE'),
+                                                                    (15, 'EJ-SF2-001', 'DISPONIBLE'),
+                                                                    (15, 'EJ-SF2-002', 'DISPONIBLE'),
+                                                                    (17, 'EJ-MK64-001', 'DISPONIBLE'),
+                                                                    (17, 'EJ-MK64-002', 'DISPONIBLE'),
+                                                                    (17, 'EJ-MK64-003', 'DISPONIBLE'),
+                                                                    (18, 'EJ-HALO-001', 'DISPONIBLE'),
+                                                                    (18, 'EJ-HALO-002', 'DISPONIBLE'),
+                                                                    (19, 'EJ-GT3-001', 'DISPONIBLE'),
+                                                                    (19, 'EJ-GT3-002', 'DISPONIBLE'),
+                                                                    (19, 'EJ-GT3-003', 'DISPONIBLE'),
+                                                                    (20, 'EJ-SOTN-001', 'DISPONIBLE'),
+                                                                    (21, 'EJ-AOE2-001', 'DISPONIBLE'),
+                                                                    (21, 'EJ-AOE2-002', 'DISPONIBLE'),
+                                                                    (22, 'EJ-NSMB-001', 'DISPONIBLE'),
+                                                                    (22, 'EJ-NSMB-002', 'DISPONIBLE'),
+                                                                    (22, 'EJ-NSMB-003', 'DISPONIBLE');
+
+INSERT INTO ejemplares (id_videojuego, codigo_ejemplar, estado, observaciones) VALUES
+                                                                                   (16, 'EJ-METROID-001', 'BAJA', 'Cartucho dañado, retirado de la venta'),
+                                                                                   (16, 'EJ-METROID-002', 'BAJA', 'Cartucho dañado, retirado de la venta');
 
 -- ============================================================
 -- PEDIDOS
@@ -395,18 +580,6 @@ VALUES
     (3, '2026-10-21 16:30:00', '2026-10-28', 'ACTIVO');
 
 -- ============================================================
--- ACTUALIZAR ESTADO DE EJEMPLARES
--- ============================================================
-
-UPDATE ejemplares
-SET estado = 'VENDIDO'
-WHERE id_ejemplar IN (1, 6);
-
-UPDATE ejemplares
-SET estado = 'ALQUILADO'
-WHERE id_ejemplar = 4;
-
--- ============================================================
 -- VALORACIONES
 -- ============================================================
 
@@ -426,14 +599,11 @@ VALUES
         'Una aventura sobresaliente por la variedad de sus mazmorras, los secretos que esconde Hyrule y la forma en que introduce nuevas herramientas para descubrir zonas antes inaccesibles.'
     );
 
-select * from usuarios;
-
-
 -- ============================================================
 -- CONTRASENAS --
 --       Usuario	Correo	Contraseña	Rol
 --  Carlos	carlos@example.com	Carlos123	CLIENTE
 --  Laura	laura@example.com	Laura123	CLIENTE
---  Miguel	miguel@example.com	Miguel123	TENDERO
+--  Miguel	miguel@example.com	Miguel123	EMPLEADO
 --  Administrador	admin@example.com	Admin123	ADMIN
 -- ============================================================

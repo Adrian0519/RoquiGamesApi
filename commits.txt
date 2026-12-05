@@ -16,7 +16,7 @@
 2026-11-02  Duda anotada
 2026-11-05  El metodo de jwt para probar a validarlo y error en el tipo de error corregido
 2026-11-05  Funcionando admin y cliente
-2026-11-05  Permisos tendero y cliente
+2026-11-05  Permisos empleado y cliente
 2026-11-05  Implementando cifrado d datos sensibles
 2026-11-05  BD Cambiada otra vez y finalizada la incriptacion
 2026-11-08  BD bien actualizada y ObtenerPerfil

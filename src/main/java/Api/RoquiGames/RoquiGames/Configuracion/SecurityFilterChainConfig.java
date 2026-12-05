@@ -31,7 +31,7 @@ public class SecurityFilterChainConfig {
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/cliente/**").hasRole("CLIENTE")
-                        .requestMatchers("/api/tienda/**").hasAnyRole("TENDERO", "ADMIN")
+                        .requestMatchers("/api/tienda/**").hasAnyRole("EMPLEADO", "ADMIN")
                         .requestMatchers(
                         "/api/login",
                         "/api/usuarios/registro",

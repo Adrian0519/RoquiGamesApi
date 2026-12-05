@@ -4,12 +4,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class PruebaTenderoController {
+public class PruebaEmpleadoController {
 
     @GetMapping("api/tienda/prueba")
-    public String pruebaTendero() {
+    public String pruebaEmpleado() {
 
-        return "Tendero identificado";
+        return "Empleado identificado";
 
     }
 }
