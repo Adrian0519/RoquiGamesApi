@@ -55,39 +55,6 @@ public class VideojuegosService {
 
     }
 
-    public List<MostrarVideojuegoDTO> listarVideojuegos(List<String> plataformas, List<String> generos, String modalidad, BigDecimal precioMin, BigDecimal precioMax) {
-        Specification<Videojuegos> spec = VideojuegosSpecifications.estaActivo();
-
-        if (plataformas != null && !plataformas.isEmpty()) {
-            spec = spec.and(VideojuegosSpecifications.plataformaEn(plataformas));
-        }
-
-        if (generos != null && !generos.isEmpty()) {
-            for (int i = 0; i < generos.size(); i++) {
-                spec = spec.and(VideojuegosSpecifications.tieneGenero(generos.get(i)));
-            }
-        }
-
-        if ("compra".equals(modalidad)) {
-            spec = spec.and(VideojuegosSpecifications.disponibleParaComprar());
-        } else if ("alquiler".equals(modalidad)) {
-            spec = spec.and(VideojuegosSpecifications.disponibleParaAlquilar());
-        }
-
-        if (precioMin != null || precioMax != null) {
-            spec = spec.and(filtroPrecio(modalidad, precioMin, precioMax));
-        }
-
-        List<Videojuegos> juegos = videojuegosRepository.findAll(spec);
-        List<MostrarVideojuegoDTO> resultado = new ArrayList<>();
-
-        for (int i = 0; i < juegos.size(); i++) {
-            resultado.add(convertirADTO(juegos.get(i)));
-        }
-
-        return resultado;
-    }
-
     private Specification<Videojuegos> filtroPrecio(String modalidad, BigDecimal precioMin, BigDecimal precioMax) {
 
         // Condición vacía (no filtra nada): hace el papel del antiguo where(null),
@@ -140,7 +107,7 @@ public class VideojuegosService {
     @Transactional
     public MostrarVideojuegoDTO  crearVideojuego(CrearVideojuegoDTO crearVideojuegoDTO) {
 
-        if (crearVideojuegoDTO.getTitulo()==null || crearVideojuegoDTO.getIdPlataforma()==null || crearVideojuegoDTO.getCodigoProducto()==null || crearVideojuegoDTO.getIdsGeneros() == null || crearVideojuegoDTO.getIdsGeneros().isEmpty()){
+        if (crearVideojuegoDTO.getTitulo()==null || crearVideojuegoDTO.getPlataforma()==null || crearVideojuegoDTO.getCodigoProducto()==null || crearVideojuegoDTO.getGeneros() == null || crearVideojuegoDTO.getGeneros().isEmpty()){
 
             throw new PeticionInvalidaException("El titulo , la plataforma y el codigo de producto son obligatorios ");
 
@@ -162,13 +129,8 @@ public class VideojuegosService {
             throw new RecursoDuplicadoException("El codigo del producto esta duplicado");
         }
 
-        if (!plataformasRepository.existsById(crearVideojuegoDTO.getIdPlataforma())) {
-
-            throw new RecursoNoEncontradoException("Esa id no concuerda con ninguna existente");
-
-        }
-
-        Plataformas plataforma=plataformasRepository.getReferenceById(crearVideojuegoDTO.getIdPlataforma());
+        Plataformas plataforma = plataformasRepository.findByNombre(crearVideojuegoDTO.getPlataforma())
+                .orElseThrow(() -> new RecursoNoEncontradoException("La plataforma no existe"));
 
         Videojuegos videojuego=new Videojuegos();
         videojuego.setCodigoProducto(crearVideojuegoDTO.getCodigoProducto());
@@ -190,16 +152,11 @@ public class VideojuegosService {
         videojuegosRepository.save(videojuego);
 
         List<VideojuegosGeneros> listaGeneros = new ArrayList<>();
-        for (int i = 0; i < crearVideojuegoDTO.getIdsGeneros().size(); i++) {
-            Integer idGenero = crearVideojuegoDTO.getIdsGeneros().get(i);
 
-            if (generosRepository.findById(idGenero).isEmpty()) {
+        for (String nombreGenero : crearVideojuegoDTO.getGeneros()) {
 
-                throw new RecursoNoEncontradoException("La id del genero no esta registrada");
-
-            }
-
-            Generos genero = generosRepository.findById(idGenero).get();
+            Generos genero = generosRepository.findByNombre(nombreGenero)
+                    .orElseThrow(() -> new RecursoNoEncontradoException("El genero " + nombreGenero + " no existe"));
 
             VideojuegosGeneros videojuegosGeneros = new VideojuegosGeneros();
             videojuegosGeneros.setId(new VideojuegosGenerosId(videojuego.getId_videojuego(), genero.getId_genero()));

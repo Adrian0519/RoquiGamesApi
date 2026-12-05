@@ -18,10 +18,10 @@ public class CrearVideojuegoDTO {
     private String titulo;
     private String descripcion;
     private Integer anioLanzamiento;
-    private Integer idPlataforma;
+    private String plataforma;
     private BigDecimal precioCompra;
     private BigDecimal precioAlquiler;
     private Boolean disponibleCompra;
     private Boolean disponibleAlquiler;
-    private List<Integer> idsGeneros;
+    private List<String> generos;
 }
