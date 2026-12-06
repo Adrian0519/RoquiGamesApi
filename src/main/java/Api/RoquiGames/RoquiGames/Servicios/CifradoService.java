@@ -1,5 +1,6 @@
 package Api.RoquiGames.RoquiGames.Servicios;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
@@ -28,10 +29,7 @@ public class CifradoService {
 
     private final SecureRandom secureRandom = new SecureRandom();
 
-    public CifradoService() {
-
-        String aesKey = System.getenv("ROQUI_AES_KEY");
-        String hmacKey = System.getenv("ROQUI_HMAC_KEY");
+    public CifradoService(@Value("${ROQUI_AES_KEY}") String aesKey, @Value("${ROQUI_HMAC_KEY}") String hmacKey) {
 
         if (aesKey == null || hmacKey == null) {
             throw new IllegalStateException(
