@@ -28,13 +28,13 @@ public class LoginService {
 
         String emailHash = cifradoService.generarHashEmail(loginDTO.getEmail());
         Usuarios usuario = usuariosRepository.findByEmailHash(emailHash)
-                .orElseThrow(() -> new RuntimeException("Correo no encontrado"));
+                .orElseThrow(() -> new CredencialesInvalidasException("Email o contraseña incorrectos"));
         if (!usuario.getActivo()) {
             throw new CredencialesInvalidasException("La cuenta esta desactivada");
         }
 
         if (!passwordEncoder.matches(loginDTO.getPassword(), usuario.getPassword())) {
-            throw new CredencialesInvalidasException("Contrasena incorrecta");
+            throw new CredencialesInvalidasException("Email o contraseña incorrectos");
         }
 
         String token = jwtService.generarToken(usuario);
