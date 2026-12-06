@@ -33,14 +33,15 @@ public class SecurityFilterChainConfig {
                         .requestMatchers("/api/cliente/**").hasRole("CLIENTE")
                         .requestMatchers("/api/tienda/**").hasAnyRole("EMPLEADO", "ADMIN")
                         .requestMatchers(
-                        "/api/login",
-                        "/api/usuarios/registro",
-                        "/api/videojuegos/**",
-                        "/api/plataformas/**",
-                        "/api/generos/**",
-                        "/api/valoraciones/**",
-                                "/imagenes/**"
-                ).permitAll().anyRequest().authenticated()).addFilterBefore(
+                                "/api/login",
+                                "/api/usuarios/registro",
+                                "/api/videojuegos/**",
+                                "/api/valoraciones/**",
+                                "/imagenes/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/api-RoquiGames/**"
+                        ).permitAll().anyRequest().authenticated()).addFilterBefore(
                         jwtAuthenticationFilter,
                         UsernamePasswordAuthenticationFilter.class
                 )
