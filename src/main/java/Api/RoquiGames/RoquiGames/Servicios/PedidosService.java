@@ -84,7 +84,7 @@ public class PedidosService {
        detallesPedido.setPrecio_unitario(precio);
        detallesPedido.setCodigo_producto(videojuego.getCodigoProducto());
        detallesPedido.setNombre_videojuego(videojuego.getTitulo());
-       detallesPedido.setCodigo_ejemplar(ejemplar.getCodigo_ejemplar());
+        detallesPedido.setCodigo_ejemplar(ejemplar.getCodigoEjemplar());
 
        return detallesPedidoRepository.save(detallesPedido);
     }

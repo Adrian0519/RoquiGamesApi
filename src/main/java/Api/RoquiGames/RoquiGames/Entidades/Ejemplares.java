@@ -28,7 +28,7 @@ public class Ejemplares {
     private Videojuegos videojuegos;
 
     @Column(name = "codigo_ejemplar", nullable = false, unique = true, length = 60)
-    private String codigo_ejemplar;
+    private String codigoEjemplar;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

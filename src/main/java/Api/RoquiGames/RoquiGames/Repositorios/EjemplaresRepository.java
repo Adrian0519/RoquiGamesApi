@@ -18,7 +18,6 @@ public interface EjemplaresRepository extends JpaRepository<Ejemplares, Integer>
 
     long countByVideojuegosAndEstado(Videojuegos videojuegos, EstadoEjemplar estado);
 
-    @Query("SELECT COUNT(e) > 0 FROM Ejemplares e WHERE e.codigo_ejemplar = :codigo")
-    boolean existeCodigo(@Param("codigo") String codigo);
+    Optional<Ejemplares> findByCodigoEjemplar(String codigoEjemplar);
 
 }

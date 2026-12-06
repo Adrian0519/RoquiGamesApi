@@ -51,13 +51,13 @@ public class EjemplaresService {
 
         String codigo = crearEjemplarDTO.getCodigoEjemplar().trim();
 
-        if (ejemplaresRepository.existeCodigo(codigo)) {
+        if (ejemplaresRepository.findByCodigoEjemplar(codigo).isPresent()) {
             throw new RecursoDuplicadoException("El codigo del ejemplar ya existe");
         }
 
         Ejemplares ejemplar = new Ejemplares();
         ejemplar.setVideojuegos(videojuego);
-        ejemplar.setCodigo_ejemplar(codigo);
+        ejemplar.setCodigoEjemplar(codigo);
         ejemplar.setObservaciones(crearEjemplarDTO.getObservaciones());
 
         ejemplaresRepository.save(ejemplar);
