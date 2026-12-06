@@ -1,7 +1,9 @@
 package Api.RoquiGames.RoquiGames.Controladores;
 
+import Api.RoquiGames.RoquiGames.DTO.CrearEjemplarDTO;
 import Api.RoquiGames.RoquiGames.DTO.CrearVideojuegoDTO;
 import Api.RoquiGames.RoquiGames.DTO.MostrarVideojuegoDTO;
+import Api.RoquiGames.RoquiGames.Servicios.EjemplaresService;
 import Api.RoquiGames.RoquiGames.Servicios.VideojuegosService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -14,9 +16,11 @@ import org.springframework.web.multipart.MultipartFile;
 public class GestionVideojuegosController {
 
     private final VideojuegosService videojuegosService;
+    private final EjemplaresService ejemplaresService;
 
-    public GestionVideojuegosController(VideojuegosService videojuegosService) {
+    public GestionVideojuegosController(VideojuegosService videojuegosService, EjemplaresService ejemplaresService) {
         this.videojuegosService = videojuegosService;
+        this.ejemplaresService = ejemplaresService;
     }
 
     @PostMapping
@@ -31,4 +35,9 @@ public class GestionVideojuegosController {
         return ResponseEntity.noContent().build();
     }
 
+    @PostMapping("/{id}/ejemplares")
+    @ResponseStatus(HttpStatus.CREATED)
+    public void anadirEjemplar(@PathVariable Integer id, @RequestBody CrearEjemplarDTO crearEjemplarDTO) {
+        ejemplaresService.anadirEjemplar(id, crearEjemplarDTO);
+    }
 }
