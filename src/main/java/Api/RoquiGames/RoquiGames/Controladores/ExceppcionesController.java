@@ -18,7 +18,6 @@ public class ExceppcionesController {
     @ExceptionHandler(RecursoDuplicadoException.class)
     public ResponseEntity<Map<String, String>> manejarDuplicado(RecursoDuplicadoException ex) {
 
-        Map.of("error duplicado ", ex.getMessage());
         Map<String, String> cuerpo = Map.of("error", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(cuerpo);
 
