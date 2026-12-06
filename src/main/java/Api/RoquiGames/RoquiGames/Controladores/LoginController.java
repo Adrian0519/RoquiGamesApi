@@ -3,6 +3,7 @@ package Api.RoquiGames.RoquiGames.Controladores;
 import Api.RoquiGames.RoquiGames.DTO.LoginDTO;
 import Api.RoquiGames.RoquiGames.DTO.LoginRespuestaDTO;
 import Api.RoquiGames.RoquiGames.Servicios.LoginService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,7 +20,7 @@ public class LoginController {
     }
 
     @PostMapping("/login")
-    public LoginRespuestaDTO iniciarSesion(@RequestBody LoginDTO loginDTO){
+    public LoginRespuestaDTO iniciarSesion(@Valid @RequestBody LoginDTO loginDTO){
         return loginService.iniciarSesion(loginDTO);
     }
 }

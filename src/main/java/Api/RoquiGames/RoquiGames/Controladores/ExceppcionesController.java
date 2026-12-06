@@ -7,6 +7,7 @@ import Api.RoquiGames.RoquiGames.Excepciones.RecursoNoEncontradoException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -55,4 +56,12 @@ public class ExceppcionesController {
 
     }
 
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> manejarValidacion(MethodArgumentNotValidException ex) {
+
+        String mensaje = ex.getBindingResult().getFieldErrors().get(0).getDefaultMessage();
+        Map<String, String> cuerpo = Map.of("error", mensaje);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(cuerpo);
+
+    }
 }

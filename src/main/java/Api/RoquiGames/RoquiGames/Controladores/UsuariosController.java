@@ -4,6 +4,7 @@ import Api.RoquiGames.RoquiGames.DTO.PerfilUsuarioDTO;
 import Api.RoquiGames.RoquiGames.DTO.RegistrarUsuarioDTO;
 import Api.RoquiGames.RoquiGames.Entidades.Usuarios;
 import Api.RoquiGames.RoquiGames.Servicios.UsuariosService;
+import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -24,7 +25,7 @@ public class UsuariosController {
     }
 
     @PostMapping("/registro")
-    public PerfilUsuarioDTO registrar(@RequestBody  RegistrarUsuarioDTO registrarUsuarioDTO){
+    public PerfilUsuarioDTO registrar(@Valid @RequestBody  RegistrarUsuarioDTO registrarUsuarioDTO){
         return usuariosService.registrar(registrarUsuarioDTO);
     }
 }

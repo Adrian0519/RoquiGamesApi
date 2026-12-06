@@ -43,7 +43,7 @@ public class PedidosService {
 
     private void validarCarrito(CrearPedidoDTO crearPedidoDTO) {
 
-        if (crearPedidoDTO==null || crearPedidoDTO.getLineas().isEmpty()){
+        if (crearPedidoDTO==null || crearPedidoDTO.getLineas() == null || crearPedidoDTO.getLineas().isEmpty()){
 
             throw new PeticionInvalidaException("El carrito esta vacio");
 
