@@ -62,7 +62,7 @@ Desde la terminal, en la raíz del proyecto:
 ```
 
 O desde IntelliJ IDEA: abrir la carpeta del proyecto y ejecutar la clase
-`RoquiGamesApplication` (botón ▶ junto al `main`).
+`RoquiGamesApplication`.
 
 En los dos casos, la API lee el `.env` de la raíz del proyecto y queda en
 `http://localhost:8080`.
