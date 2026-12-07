@@ -69,9 +69,9 @@ public class VideojuegosService {
 
     private Specification<Videojuegos> filtroPrecio(String modalidad, BigDecimal precioMin, BigDecimal precioMax) {
 
-        // Condición vacía (no filtra nada): hace el papel del antiguo where(null),
-        // pero sin ser null, así que se le puede encadenar .and() / .or() sin errores.
-        // Spring Data JPA 4 ya no admite null como Specification.
+// Condición vacía (no filtra nada): hace el papel del antiguo where(null),
+// pero sin ser null, así que se le puede encadenar .and() / .or() sin errores.
+// Spring Data JPA 4 ya no admite null como Specification.
         Specification<Videojuegos> compra = Specification.unrestricted();
         if (precioMin != null) {
             compra = compra.and(VideojuegosSpecifications.precioCompraDesde(precioMin));
@@ -117,9 +117,9 @@ public class VideojuegosService {
     }
 
     @Transactional
-    public MostrarVideojuegoDTO  crearVideojuego(CrearVideojuegoDTO crearVideojuegoDTO) {
+    public MostrarVideojuegoDTO crearVideojuego(CrearVideojuegoDTO crearVideojuegoDTO) {
 
-        if (crearVideojuegoDTO.getTitulo()==null || crearVideojuegoDTO.getPlataforma()==null || crearVideojuegoDTO.getCodigoProducto()==null || crearVideojuegoDTO.getGeneros() == null || crearVideojuegoDTO.getGeneros().isEmpty()){
+        if (crearVideojuegoDTO.getTitulo() == null || crearVideojuegoDTO.getPlataforma() == null || crearVideojuegoDTO.getCodigoProducto() == null || crearVideojuegoDTO.getGeneros() == null || crearVideojuegoDTO.getGeneros().isEmpty()) {
 
             throw new PeticionInvalidaException("El titulo , la plataforma y el codigo de producto son obligatorios ");
 
@@ -144,7 +144,7 @@ public class VideojuegosService {
         Plataformas plataforma = plataformasRepository.findByNombre(crearVideojuegoDTO.getPlataforma())
                 .orElseThrow(() -> new RecursoNoEncontradoException("La plataforma no existe"));
 
-        Videojuegos videojuego=new Videojuegos();
+        Videojuegos videojuego = new Videojuegos();
         videojuego.setCodigoProducto(crearVideojuegoDTO.getCodigoProducto());
         videojuego.setTitulo(crearVideojuegoDTO.getTitulo());
         videojuego.setDescripcion(crearVideojuegoDTO.getDescripcion());
@@ -233,6 +233,7 @@ public class VideojuegosService {
                 .sorted()
                 .toList();
     }
+
     @Transactional
     public void subirImagen(Integer idVideojuego, MultipartFile archivo) {
         Videojuegos videojuego = videojuegosRepository.findById(idVideojuego)

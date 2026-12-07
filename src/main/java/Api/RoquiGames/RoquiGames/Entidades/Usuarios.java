@@ -78,7 +78,7 @@ public class Usuarios implements UserDetails {
         return nick;
     }
 
-    //ESTOS 4 METODOS SON DE SPRING
+    // métodos que pide Spring Security (UserDetails)
 
     @Override
     public boolean isAccountNonExpired() {

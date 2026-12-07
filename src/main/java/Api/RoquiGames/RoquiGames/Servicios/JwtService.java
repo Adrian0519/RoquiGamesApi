@@ -21,23 +21,20 @@ public class JwtService {
     private long expiration;
 
     public String generarToken(Usuarios usuarios) {
-        // Decodifica la clave secreta que está codificada en Base64.
-        // Después, la convierte en una clave criptográfica que se utilizará para firmar los tokens JWT.
+        // la clave del .env viene en Base64, se decodifica y se pasa a clave para firmar
         SecretKey secretKey = Keys.hmacShaKeyFor(Base64.getDecoder().decode(secret));
         Date fechaActual = new Date();
         Date fechaExpiracion = new Date(fechaActual.getTime() + expiration);
-
-        // Inicia la construcción de un nuevo token JWT.
         return Jwts.builder()
-                // Establece el ID del usuario como identificador principal del token.
+                // el id del usuario, así luego se sabe quién hace cada petición
                 .subject(usuarios.getId_usuario().toString())
-                // Registra la fecha y hora en la que se genera el token.
+                // cuándo se creó
                 .issuedAt(fechaActual)
-                // Establece la fecha y hora en la que el token dejará de ser válido.
+                // cuándo caduca (24 h)
                 .expiration(fechaExpiracion)
-                // Firma el token utilizando nuestra clave secreta.
+                // se firma para que no se pueda modificar
                 .signWith(secretKey)
-                // Construye el JWT y lo devuelve como una cadena de texto.
+                // lo deja en el texto que se manda a la app
                 .compact();
     }
 
