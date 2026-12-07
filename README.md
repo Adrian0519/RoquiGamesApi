@@ -31,7 +31,7 @@ Copiar `.env.example` como `.env` en la raíz del proyecto y rellenarlo:
 | `ROQUI_AES_KEY` | Clave para cifrar los datos de los usuarios |
 | `ROQUI_HMAC_KEY` | Clave para el hash del email |
 | `JWT_SECRET` | Clave para firmar los tokens de sesión |
-| `ROQUI_IMAGENES_RUTA` | Carpeta donde se guardan las portadas |
+| `ROQUI_IMAGENES_RUTA` | Carpeta donde se guardan las portadas (por defecto `imagenes`; puede ser cualquier ruta) |
 
 El `.env` no se sube al repositorio (está en el `.gitignore`).
 
@@ -54,7 +54,9 @@ descifrar ni hacer login). En ese caso hay que volver a ejecutar
 
 ### 4. Carpeta de imágenes
 
-Crear la carpeta indicada en `ROQUI_IMAGENES_RUTA` (por defecto `C:/roqui/imagenes`).
+Por defecto, las portadas se guardan en la carpeta `imagenes` de la raíz del proyecto.
+La API la crea sola al arrancar si no existe. Puede usarse otra carpeta indicándola
+en `ROQUI_IMAGENES_RUTA`.
 
 Las portadas de los juegos de prueba no están en el repositorio. Se descargan en el zip
 `portadas_prueba.zip` de la Release `V1.0_EntregaFinal` y se descomprimen en esa carpeta.
