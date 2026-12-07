@@ -44,6 +44,14 @@ de 32 bytes en Base64. Se generan con este comando, una vez por cada clave:
 openssl rand -base64 32
 ```
 
+Las claves de `.env.example` son solo de ejemplo. Para un uso real hay que generar
+claves propias.
+
+Si se cambian `ROQUI_AES_KEY` o `ROQUI_HMAC_KEY` con la base de datos ya creada,
+los usuarios cifrados con las claves anteriores dejan de funcionar (no se pueden
+descifrar ni hacer login). En ese caso hay que volver a ejecutar
+`bd/BDVideojuegos.sql` para recrear la base de datos.
+
 ### 4. Carpeta de imágenes
 
 Crear la carpeta indicada en `ROQUI_IMAGENES_RUTA` (por defecto `C:/roqui/imagenes`).
